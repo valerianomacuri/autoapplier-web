@@ -8,7 +8,7 @@ Cada fase = una sesión de Claude Code. Requiere que la fase de backend indicada
 - ESLint `no-restricted-imports` por capa.
 - **Acepta:** navegación entre páginas, sidebar colapsable y drawer en móvil, build en verde.
 
-## W1 · Auth `[ ]` (backend: B1)
+## W1 · Auth `[x]` (backend: B1)
 - `tokenStore`, `httpClient` con refresh en 401 + mutex, `apiError`, `AuthGateway`, `useAuth`, `LoginPage`, `AuthCallbackPage`, `RequireAuth`, `RequireRole`, menú de usuario y logout.
 - **Acepta:** login con Google → vuelve a la app con nombre/avatar; recargar mantiene sesión; logout; un `user` no accede a `/admin/users`.
 

@@ -1,6 +1,8 @@
-import { ChevronDown, MessageSquare, PanelLeftClose, SquarePen } from 'lucide-react'
+import { MessageSquare, PanelLeftClose, SquarePen } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
+import { UserMenu } from '@/presentation/components/UserMenu'
 import { EmptyState } from '@/presentation/components/ui/EmptyState'
+import { useAuth } from '@/presentation/hooks/useAuth'
 import { navItems } from './navItems'
 
 interface SidebarProps {
@@ -9,6 +11,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ onCollapse, onNavigate }: SidebarProps) {
+  const { user } = useAuth()
   return (
     <div className="flex h-full w-[260px] flex-col bg-sidebar text-sm text-text">
       <div className="flex items-center justify-between p-2">
@@ -31,8 +34,7 @@ export function Sidebar({ onCollapse, onNavigate }: SidebarProps) {
       </div>
 
       <nav aria-label="Módulos" className="flex flex-col gap-0.5 px-2">
-        {/* TODO W1: ocultar el ítem Admin si user.role !== 'admin' (en W0 se muestra sin sesión) */}
-        {navItems.map(({ to, label, icon: Icon, end }) => (
+        {navItems.filter((i) => !i.adminOnly || user?.role === 'admin').map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
             to={to}
@@ -53,19 +55,7 @@ export function Sidebar({ onCollapse, onNavigate }: SidebarProps) {
         <EmptyState icon={MessageSquare} title="Aún no tienes conversaciones." />
       </div>
 
-      <div className="p-2">
-        <button
-          type="button"
-          aria-label="Menú de usuario"
-          className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition hover:bg-surface-2"
-        >
-          <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-surface-2 text-xs">
-            ?
-          </span>
-          <span className="flex-1 truncate">Usuario</span>
-          <ChevronDown aria-hidden className="size-4 text-text-muted" />
-        </button>
-      </div>
+      <UserMenu />
     </div>
   )
 }

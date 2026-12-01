@@ -10,13 +10,18 @@ import { InterviewsPage } from '@/presentation/pages/InterviewsPage'
 import { JobsPage } from '@/presentation/pages/JobsPage'
 import { LoginPage } from '@/presentation/pages/LoginPage'
 import { NotFoundPage } from '@/presentation/pages/NotFoundPage'
+import { RequireAuth } from '@/presentation/guards/RequireAuth'
+import { RequireRole } from '@/presentation/guards/RequireRole'
 
-// Guards (RequireAuth / RequireRole) se añaden en W1.
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
   { path: '/auth/callback', element: <AuthCallbackPage /> },
   {
-    element: <AppLayout />,
+    element: (
+      <RequireAuth>
+        <AppLayout />
+      </RequireAuth>
+    ),
     children: [
       { path: '/', element: <ChatPage /> },
       { path: '/c/:conversationId', element: <ChatPage /> },
@@ -25,7 +30,14 @@ export const router = createBrowserRouter([
       { path: '/interviews', element: <InterviewsPage /> },
       { path: '/dashboard', element: <DashboardPage /> },
       { path: '/documents', element: <DocumentsPage /> },
-      { path: '/admin/users', element: <AdminUsersPage /> },
+      {
+        path: '/admin/users',
+        element: (
+          <RequireRole role="admin">
+            <AdminUsersPage />
+          </RequireRole>
+        ),
+      },
       { path: '*', element: <NotFoundPage /> },
     ],
   },
