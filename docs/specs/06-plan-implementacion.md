@@ -2,7 +2,7 @@
 
 Cada fase = una sesión de Claude Code. Requiere que la fase de backend indicada esté lista (o usa datos mock tipados en `infrastructure/repositories/mock/` mientras tanto, eliminándolos al conectar). Marca `[x]` al terminar.
 
-## W0 · Esqueleto + layout `[ ]` (backend: B0)
+## W0 · Esqueleto + layout `[x]` (backend: B0)
 - `npm create vite@latest autoapplier-web -- --template react-ts`; Tailwind v4 con `@tailwindcss/vite`; alias `@/`; deps de `01-arquitectura.md`.
 - Estructura de carpetas, `container.ts`, `DepsProvider`, router con todas las rutas (páginas placeholder), `AppLayout` con sidebar completa (sin datos), tokens de `02-ui-layout.md`, modo claro/oscuro, componentes `ui/` base.
 - ESLint `no-restricted-imports` por capa.

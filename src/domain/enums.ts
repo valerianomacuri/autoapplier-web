@@ -1,0 +1,12 @@
+export type Role = 'user' | 'admin'
+export type Modality = 'remote' | 'hybrid' | 'onsite' | 'unknown'
+export type InterviewType =
+  | 'hr'
+  | 'technical_theory'
+  | 'live_coding'
+  | 'take_home_defense'
+  | 'system_design'
+  | 'algorithms'
+  | 'cultural'
+export type DocumentKind = 'cv' | 'projects' | 'experience' | 'other'
+export type DocumentStatus = 'pending' | 'processing' | 'ready' | 'failed'
