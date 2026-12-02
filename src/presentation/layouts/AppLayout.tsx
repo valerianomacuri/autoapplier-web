@@ -1,12 +1,13 @@
 import { Menu } from 'lucide-react'
 import { useState } from 'react'
-import { Outlet, useLocation } from 'react-router'
+import { Outlet, useLocation, useMatch } from 'react-router'
 import { useMediaQuery } from '@/presentation/hooks/useMediaQuery'
+import { useConversations } from '@/presentation/queries/useConversations'
 import { navItems } from './navItems'
 import { Sidebar } from './Sidebar'
 
-function titleFor(pathname: string): string {
-  if (pathname.startsWith('/c/')) return 'Chat'
+function titleFor(pathname: string, conversationTitle?: string | null): string {
+  if (pathname.startsWith('/c/')) return conversationTitle?.trim() || 'Nuevo chat'
   return navItems.find((i) => i.to === pathname)?.label ?? 'Auto-Applier'
 }
 
@@ -16,6 +17,9 @@ export function AppLayout() {
   const [desktopOpen, setDesktopOpen] = useState(true)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const { pathname } = useLocation()
+  const conversationId = useMatch('/c/:conversationId')?.params.conversationId
+  const { data: conversations } = useConversations()
+  const conversationTitle = conversations?.find((c) => c.id === conversationId)?.title
 
   const sidebarVisible = isDesktop ? desktopOpen : drawerOpen
   const closeSidebar = () => (isDesktop ? setDesktopOpen(false) : setDrawerOpen(false))
@@ -52,7 +56,7 @@ export function AppLayout() {
               <Menu className="size-5" />
             </button>
           )}
-          <h1 className="truncate text-base font-medium">{titleFor(pathname)}</h1>
+          <h1 className="truncate text-base font-medium">{titleFor(pathname, conversationTitle)}</h1>
         </header>
         <main className="min-h-0 flex-1 overflow-y-auto">
           <Outlet />

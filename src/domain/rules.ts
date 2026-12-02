@@ -102,6 +102,98 @@ export function toScheduledAt(date: string, time: string): string {
   return `${date}T${pad(hh)}:${pad(mm)}:00${sign}${pad(Math.floor(abs / 60))}:${pad(abs % 60)}`
 }
 
+// ── Chat ────────────────────────────────────────────────────────────────
+
+export const MAX_MESSAGE_CHARS = 30_000
+export const COUNTER_FROM_CHARS = 25_000
+export const MAX_EMAIL_RECIPIENTS = 5
+
+export type ConversationGroup = 'Hoy' | 'Ayer' | 'Últimos 7 días' | 'Últimos 30 días' | 'Anteriores'
+const GROUP_ORDER: ConversationGroup[] = ['Hoy', 'Ayer', 'Últimos 7 días', 'Últimos 30 días', 'Anteriores']
+
+function startOfDay(d: Date): number {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+}
+
+export function conversationGroup(updatedAt: string, now: Date): ConversationGroup {
+  const days = Math.round((startOfDay(now) - startOfDay(new Date(updatedAt))) / 86_400_000)
+  if (days <= 0) return 'Hoy'
+  if (days === 1) return 'Ayer'
+  if (days <= 7) return 'Últimos 7 días'
+  if (days <= 30) return 'Últimos 30 días'
+  return 'Anteriores'
+}
+
+/** Agrupa por `updatedAt` conservando el orden recibido (desc) y el orden fijo de grupos. */
+export function groupConversations<T extends { updatedAt: string }>(
+  items: readonly T[],
+  now: Date = new Date(),
+): { group: ConversationGroup; items: T[] }[] {
+  const buckets = new Map<ConversationGroup, T[]>()
+  for (const item of items) {
+    const g = conversationGroup(item.updatedAt, now)
+    buckets.set(g, [...(buckets.get(g) ?? []), item])
+  }
+  return GROUP_ORDER.filter((g) => buckets.has(g)).map((g) => ({ group: g, items: buckets.get(g)! }))
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+export function isValidEmail(value: string): boolean {
+  return EMAIL_RE.test(value.trim())
+}
+
+export function isValidUrl(value: string): boolean {
+  try {
+    const u = new URL(value)
+    return u.protocol === 'http:' || u.protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+/** Mensaje de error en español, o null si la lista de destinatarios es válida (1–5 emails). */
+export function validateEmailList(list: readonly string[]): string | null {
+  if (list.length === 0) return 'Añade al menos un destinatario.'
+  if (list.length > MAX_EMAIL_RECIPIENTS) return `Máximo ${MAX_EMAIL_RECIPIENTS} destinatarios.`
+  const bad = list.find((e) => !isValidEmail(e))
+  return bad ? `"${bad}" no es un email válido.` : null
+}
+
+export interface JobInputErrors {
+  company?: string
+  position?: string
+  salary?: string
+  contactEmail?: string
+  url?: string
+}
+
+export function validateJobInput(job: {
+  company: string
+  position: string
+  salary: { min: number | null; max: number | null } | null
+  contactEmail: string | null
+  url: string | null
+}): JobInputErrors {
+  const errors: JobInputErrors = {}
+  if (!job.company.trim()) errors.company = 'Requerido'
+  if (!job.position.trim()) errors.position = 'Requerido'
+  const { min, max } = job.salary ?? { min: null, max: null }
+  if (min != null && max != null && min > max) errors.salary = 'El mínimo no puede superar al máximo'
+  if (job.contactEmail && !isValidEmail(job.contactEmail)) errors.contactEmail = 'Email no válido'
+  if (job.url && !isValidUrl(job.url)) errors.url = 'URL no válida'
+  return errors
+}
+
+export function totalBytes(items: readonly { sizeBytes: number }[]): number {
+  return items.reduce((sum, i) => sum + i.sizeBytes, 0)
+}
+
+/** ISO → "14:05" en la zona local. */
+export function formatTime(iso: string): string {
+  return new Intl.DateTimeFormat('es', { hour: '2-digit', minute: '2-digit' }).format(new Date(iso))
+}
+
 /** ISO → { date, time } en la zona local del navegador. */
 export function splitScheduledAt(iso: string): { date: string; time: string } {
   const d = new Date(iso)

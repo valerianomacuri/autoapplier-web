@@ -1,11 +1,13 @@
-import { ChevronDown, LogOut } from 'lucide-react'
+import { ChevronDown, LogOut, Mail } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { useDeps } from '@/app/DepsProvider'
 import { roleLabels } from '@/domain/labels'
 import { useAuth } from '@/presentation/hooks/useAuth'
 import { useToast } from '@/presentation/components/ui/Toast'
 
 export function UserMenu() {
+  const { auth } = useDeps()
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const toast = useToast()
@@ -57,6 +59,20 @@ export function UserMenu() {
             <div className="truncate text-sm">{user.email}</div>
             <div className="text-xs text-text-muted">{roleLabels[user.role]}</div>
           </div>
+          {!user.gmailConnected && (
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                window.location.href = auth.googleLoginUrl()
+              }}
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <Mail aria-hidden className="size-4" />
+              <span className="flex-1">Reconectar Gmail</span>
+              <span aria-label="Gmail desconectado" className="size-2 rounded-full bg-danger" />
+            </button>
+          )}
           <button
             type="button"
             role="menuitem"
@@ -86,6 +102,7 @@ export function UserMenu() {
           </span>
         )}
         <span className="flex-1 truncate">{user.name}</span>
+        {!user.gmailConnected && <span aria-hidden className="size-2 rounded-full bg-danger" />}
         <ChevronDown aria-hidden className="size-4 text-text-muted" />
       </button>
     </div>

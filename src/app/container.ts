@@ -1,7 +1,9 @@
 // Composition root: instancia los repositorios de infrastructure y los expone como `deps`.
 import type { ApplicationsRepository } from '@/application/ports/ApplicationsRepository'
 import type { AuthGateway } from '@/application/ports/AuthGateway'
+import type { ChatGateway } from '@/application/ports/ChatGateway'
 import type { DashboardRepository } from '@/application/ports/DashboardRepository'
+import type { EmailGateway } from '@/application/ports/EmailGateway'
 import type { InterviewsRepository } from '@/application/ports/InterviewsRepository'
 import type { JobsRepository } from '@/application/ports/JobsRepository'
 import type { KnowledgeRepository } from '@/application/ports/KnowledgeRepository'
@@ -9,7 +11,9 @@ import { createHttpClient, type HttpClient } from '@/infrastructure/http/httpCli
 import { createTokenStore } from '@/infrastructure/http/tokenStore'
 import { createApplicationsRepository } from '@/infrastructure/repositories/HttpApplicationsRepository'
 import { createAuthGateway, createSessionExpiry } from '@/infrastructure/repositories/HttpAuthGateway'
+import { createChatGateway } from '@/infrastructure/repositories/HttpChatGateway'
 import { createDashboardRepository } from '@/infrastructure/repositories/HttpDashboardRepository'
+import { createEmailGateway } from '@/infrastructure/repositories/HttpEmailGateway'
 import { createInterviewsRepository } from '@/infrastructure/repositories/HttpInterviewsRepository'
 import { createJobsRepository } from '@/infrastructure/repositories/HttpJobsRepository'
 import { createKnowledgeRepository } from '@/infrastructure/repositories/HttpKnowledgeRepository'
@@ -21,6 +25,8 @@ export interface Deps {
   readonly interviews: InterviewsRepository
   readonly dashboard: DashboardRepository
   readonly knowledge: KnowledgeRepository
+  readonly chat: ChatGateway
+  readonly email: EmailGateway
   /** Cliente HTTP compartido; los repositorios se construyen sobre él. */
   readonly http: HttpClient
 }
@@ -45,6 +51,8 @@ export function createContainer(): Deps {
     interviews: createInterviewsRepository(http),
     dashboard: createDashboardRepository(http),
     knowledge: createKnowledgeRepository(http),
+    chat: createChatGateway(http),
+    email: createEmailGateway(http),
   }
 }
 

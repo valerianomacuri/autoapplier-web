@@ -1,6 +1,9 @@
-import { MessageSquare } from 'lucide-react'
-import { PagePlaceholder } from '@/presentation/components/PagePlaceholder'
+import { useParams } from 'react-router'
+import { ConversationView } from '@/presentation/components/chat/ConversationView'
+import { NewChatView } from '@/presentation/components/chat/NewChatView'
 
 export function ChatPage() {
-  return <PagePlaceholder icon={MessageSquare} title="El chat estará disponible en una próxima fase." />
+  const { conversationId } = useParams()
+  // `key` fuerza un montaje limpio al cambiar de conversación (corta el stream anterior).
+  return conversationId ? <ConversationView key={conversationId} id={conversationId} /> : <NewChatView />
 }

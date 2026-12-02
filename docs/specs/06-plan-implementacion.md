@@ -22,7 +22,7 @@ Cada fase = una sesión de Claude Code. Requiere que la fase de backend indicada
 ## W4 · Documentos `[x]` (backend: B4)
 - Según `04-modulos.md` §Documentos.
 
-## W5 · Chat `[ ]` (backend: B5 + B6)
+## W5 · Chat `[x]` (backend: B5 + B6)
 - `sseClient`, `ChatGateway`, `useChatStream` (reducer de eventos), lista de conversaciones en sidebar (agrupada, renombrar, eliminar), `ChatPage` vacía y con conversación, composer, render Markdown, línea de estado, `EmailComposerCard` con capacidades de Gmail, adjuntos y confirmación de envío, `SaveJobConfirmCard` con resume.
 - **Acepta:** criterios de `03-chat.md`.
 

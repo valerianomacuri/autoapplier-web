@@ -25,4 +25,12 @@ export const keys = {
     summary: (tz: string) => ['dashboard', 'summary', tz] as const,
     series: (q: SeriesQuery, tz: string) => ['dashboard', 'series', q, tz] as const,
   },
+  conversations: {
+    all: ['conversations'] as const,
+    list: ['conversations', 'list'] as const,
+    history: (id: string) => ['conversations', 'history', id] as const,
+  },
+  email: {
+    capabilities: ['email', 'capabilities'] as const,
+  },
 }

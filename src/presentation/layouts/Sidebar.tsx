@@ -1,7 +1,7 @@
-import { MessageSquare, PanelLeftClose, SquarePen } from 'lucide-react'
+import { PanelLeftClose, SquarePen } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
+import { ConversationList } from '@/presentation/components/chat/ConversationList'
 import { UserMenu } from '@/presentation/components/UserMenu'
-import { EmptyState } from '@/presentation/components/ui/EmptyState'
 import { useAuth } from '@/presentation/hooks/useAuth'
 import { navItems } from './navItems'
 
@@ -52,7 +52,7 @@ export function Sidebar({ onCollapse, onNavigate }: SidebarProps) {
 
       <div className="mt-4 px-5 text-xs font-medium text-text-muted">Chats</div>
       <div className="min-h-0 flex-1 overflow-y-auto px-2">
-        <EmptyState icon={MessageSquare} title="Aún no tienes conversaciones." />
+        <ConversationList onNavigate={onNavigate} />
       </div>
 
       <UserMenu />
