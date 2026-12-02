@@ -19,7 +19,7 @@ Cada fase = una sesión de Claude Code. Requiere que la fase de backend indicada
 ## W3 · Dashboard `[x]` (backend: B3)
 - Según `05-dashboard.md`.
 
-## W4 · Documentos `[ ]` (backend: B4)
+## W4 · Documentos `[x]` (backend: B4)
 - Según `04-modulos.md` §Documentos.
 
 ## W5 · Chat `[ ]` (backend: B5 + B6)

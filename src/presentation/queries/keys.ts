@@ -16,6 +16,10 @@ export const keys = {
     all: ['interviews'] as const,
     list: (q: InterviewsQuery) => ['interviews', 'list', q] as const,
   },
+  documents: {
+    all: ['documents'] as const,
+    list: ['documents', 'list'] as const,
+  },
   dashboard: {
     all: ['dashboard'] as const,
     summary: (tz: string) => ['dashboard', 'summary', tz] as const,

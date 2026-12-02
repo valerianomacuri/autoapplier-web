@@ -34,13 +34,15 @@ export function createHttpClient({ baseUrl, tokenStore, refreshToken, onSessionE
 
   async function send(path: string, { method = 'GET', body, signal, skipAuth }: RequestOptions): Promise<Response> {
     const headers: Record<string, string> = {}
-    if (body !== undefined) headers['Content-Type'] = 'application/json'
+    // FormData: el navegador fija el Content-Type multipart con su boundary.
+    const isForm = body instanceof FormData
+    if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json'
     const token = tokenStore.get()
     if (!skipAuth && token) headers.Authorization = `Bearer ${token}`
     return fetch(`${baseUrl}${path}`, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
       credentials: 'include',
       signal,
     })

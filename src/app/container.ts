@@ -4,6 +4,7 @@ import type { AuthGateway } from '@/application/ports/AuthGateway'
 import type { DashboardRepository } from '@/application/ports/DashboardRepository'
 import type { InterviewsRepository } from '@/application/ports/InterviewsRepository'
 import type { JobsRepository } from '@/application/ports/JobsRepository'
+import type { KnowledgeRepository } from '@/application/ports/KnowledgeRepository'
 import { createHttpClient, type HttpClient } from '@/infrastructure/http/httpClient'
 import { createTokenStore } from '@/infrastructure/http/tokenStore'
 import { createApplicationsRepository } from '@/infrastructure/repositories/HttpApplicationsRepository'
@@ -11,6 +12,7 @@ import { createAuthGateway, createSessionExpiry } from '@/infrastructure/reposit
 import { createDashboardRepository } from '@/infrastructure/repositories/HttpDashboardRepository'
 import { createInterviewsRepository } from '@/infrastructure/repositories/HttpInterviewsRepository'
 import { createJobsRepository } from '@/infrastructure/repositories/HttpJobsRepository'
+import { createKnowledgeRepository } from '@/infrastructure/repositories/HttpKnowledgeRepository'
 
 export interface Deps {
   readonly auth: AuthGateway
@@ -18,6 +20,7 @@ export interface Deps {
   readonly applications: ApplicationsRepository
   readonly interviews: InterviewsRepository
   readonly dashboard: DashboardRepository
+  readonly knowledge: KnowledgeRepository
   /** Cliente HTTP compartido; los repositorios se construyen sobre él. */
   readonly http: HttpClient
 }
@@ -41,6 +44,7 @@ export function createContainer(): Deps {
     applications: createApplicationsRepository(http),
     interviews: createInterviewsRepository(http),
     dashboard: createDashboardRepository(http),
+    knowledge: createKnowledgeRepository(http),
   }
 }
 

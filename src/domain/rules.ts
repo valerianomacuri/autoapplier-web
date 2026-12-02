@@ -1,6 +1,7 @@
 import type { SeriesGranularity, SeriesRange } from './entities/Dashboard'
 import type { Interview } from './entities/Interview'
 import type { Salary } from './entities/JobPosting'
+import type { KnowledgeDocument } from './entities/KnowledgeDocument'
 
 const nf = new Intl.NumberFormat('es-PE')
 
@@ -64,6 +65,30 @@ export function allowedRanges(granularity: SeriesGranularity): SeriesRange[] {
 export function adjustRange(granularity: SeriesGranularity, range: SeriesRange): SeriesRange {
   const allowed = allowedRanges(granularity)
   return allowed.includes(range) ? range : allowed[0]
+}
+
+/** Debe coincidir con MAX_UPLOAD_MB del backend (el servidor responde 413 si se excede). */
+export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+export const ALLOWED_DOCUMENT_EXTENSIONS = ['.pdf', '.docx', '.md', '.txt'] as const
+
+/** Devuelve un mensaje de error en español, o null si el archivo es válido. */
+export function validateDocumentFile(name: string, sizeBytes: number): string | null {
+  const dot = name.lastIndexOf('.')
+  const ext = dot >= 0 ? name.slice(dot).toLowerCase() : ''
+  if (!(ALLOWED_DOCUMENT_EXTENSIONS as readonly string[]).includes(ext)) return 'Solo se admiten PDF, DOCX, Markdown o texto plano.'
+  if (sizeBytes === 0) return 'El archivo está vacío.'
+  if (sizeBytes > MAX_UPLOAD_BYTES) return `El archivo supera el máximo de ${MAX_UPLOAD_BYTES / (1024 * 1024)} MB.`
+  return null
+}
+
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+}
+
+export function hasPendingDocuments(docs: readonly Pick<KnowledgeDocument, 'status'>[] | undefined): boolean {
+  return !!docs?.some((d) => d.status === 'pending' || d.status === 'processing')
 }
 
 /** Fecha + hora locales → ISO-8601 con offset de la zona del navegador. */
