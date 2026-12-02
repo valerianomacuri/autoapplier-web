@@ -1,12 +1,21 @@
 // Composition root: instancia los repositorios de infrastructure y los expone como `deps`.
+import type { ApplicationsRepository } from '@/application/ports/ApplicationsRepository'
 import type { AuthGateway } from '@/application/ports/AuthGateway'
+import type { InterviewsRepository } from '@/application/ports/InterviewsRepository'
+import type { JobsRepository } from '@/application/ports/JobsRepository'
 import { createHttpClient, type HttpClient } from '@/infrastructure/http/httpClient'
 import { createTokenStore } from '@/infrastructure/http/tokenStore'
+import { createApplicationsRepository } from '@/infrastructure/repositories/HttpApplicationsRepository'
 import { createAuthGateway, createSessionExpiry } from '@/infrastructure/repositories/HttpAuthGateway'
+import { createInterviewsRepository } from '@/infrastructure/repositories/HttpInterviewsRepository'
+import { createJobsRepository } from '@/infrastructure/repositories/HttpJobsRepository'
 
 export interface Deps {
   readonly auth: AuthGateway
-  /** Cliente HTTP compartido; los repositorios de W2+ se construyen sobre él. */
+  readonly jobs: JobsRepository
+  readonly applications: ApplicationsRepository
+  readonly interviews: InterviewsRepository
+  /** Cliente HTTP compartido; los repositorios se construyen sobre él. */
   readonly http: HttpClient
 }
 
@@ -22,7 +31,13 @@ export function createContainer(): Deps {
     onSessionExpired: expiry.emit,
   })
   auth = createAuthGateway(http, tokenStore, expiry)
-  return { auth, http }
+  return {
+    auth,
+    http,
+    jobs: createJobsRepository(http),
+    applications: createApplicationsRepository(http),
+    interviews: createInterviewsRepository(http),
+  }
 }
 
 export const deps: Deps = createContainer()

@@ -12,7 +12,7 @@ Cada fase = una sesión de Claude Code. Requiere que la fase de backend indicada
 - `tokenStore`, `httpClient` con refresh en 401 + mutex, `apiError`, `AuthGateway`, `useAuth`, `LoginPage`, `AuthCallbackPage`, `RequireAuth`, `RequireRole`, menú de usuario y logout.
 - **Acepta:** login con Google → vuelve a la app con nombre/avatar; recargar mantiene sesión; logout; un `user` no accede a `/admin/users`.
 
-## W2 · Posiciones, Aplicaciones, Entrevistas `[ ]` (backend: B2)
+## W2 · Posiciones, Aplicaciones, Entrevistas `[x]` (backend: B2)
 - Repos + queries + páginas según `04-modulos.md`.
 - **Acepta:** criterios de esas tres secciones.
 
