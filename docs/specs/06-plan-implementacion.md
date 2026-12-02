@@ -16,7 +16,7 @@ Cada fase = una sesión de Claude Code. Requiere que la fase de backend indicada
 - Repos + queries + páginas según `04-modulos.md`.
 - **Acepta:** criterios de esas tres secciones.
 
-## W3 · Dashboard `[ ]` (backend: B3)
+## W3 · Dashboard `[x]` (backend: B3)
 - Según `05-dashboard.md`.
 
 ## W4 · Documentos `[ ]` (backend: B4)

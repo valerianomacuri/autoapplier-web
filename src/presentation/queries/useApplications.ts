@@ -29,7 +29,10 @@ export function useAddToDay(optimistic = false) {
       return { snapshot }
     },
     onError: (_e, _v, ctx) => ctx?.snapshot.forEach(([key, data]) => qc.setQueryData(key, data)),
-    onSettled: () => qc.invalidateQueries({ queryKey: keys.applications.all }),
+    onSettled: () => {
+      void qc.invalidateQueries({ queryKey: keys.dashboard.all })
+      return qc.invalidateQueries({ queryKey: keys.applications.all })
+    },
   })
 }
 
@@ -38,7 +41,10 @@ export function useSetDay() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: ({ day, count }: { day: string; count: number }) => applications.setDay(day, count),
-    onSuccess: () => qc.invalidateQueries({ queryKey: keys.applications.all }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: keys.dashboard.all })
+      return qc.invalidateQueries({ queryKey: keys.applications.all })
+    },
   })
 }
 
@@ -47,6 +53,9 @@ export function useRemoveDay() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (day: string) => applications.removeDay(day),
-    onSuccess: () => qc.invalidateQueries({ queryKey: keys.applications.all }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: keys.dashboard.all })
+      return qc.invalidateQueries({ queryKey: keys.applications.all })
+    },
   })
 }

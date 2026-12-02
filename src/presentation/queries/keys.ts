@@ -1,5 +1,6 @@
 import type { JobsQuery } from '@/application/ports/JobsRepository'
 import type { InterviewsQuery } from '@/application/ports/InterviewsRepository'
+import type { SeriesQuery } from '@/domain/entities/Dashboard'
 
 export const keys = {
   jobs: {
@@ -14,5 +15,10 @@ export const keys = {
   interviews: {
     all: ['interviews'] as const,
     list: (q: InterviewsQuery) => ['interviews', 'list', q] as const,
+  },
+  dashboard: {
+    all: ['dashboard'] as const,
+    summary: (tz: string) => ['dashboard', 'summary', tz] as const,
+    series: (q: SeriesQuery, tz: string) => ['dashboard', 'series', q, tz] as const,
   },
 }

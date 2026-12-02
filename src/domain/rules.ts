@@ -1,3 +1,4 @@
+import type { SeriesGranularity, SeriesRange } from './entities/Dashboard'
 import type { Interview } from './entities/Interview'
 import type { Salary } from './entities/JobPosting'
 
@@ -45,6 +46,24 @@ export function parseDay(day: string): Date {
 
 export function isFutureDay(day: string, now: Date = new Date()): boolean {
   return day > todayString(now)
+}
+
+/** Rangos válidos por granularidad (05-dashboard.md). */
+export function allowedRanges(granularity: SeriesGranularity): SeriesRange[] {
+  switch (granularity) {
+    case 'day':
+      return [7, 30, 90]
+    case 'week':
+      return [30, 90]
+    case 'month':
+      return [90, 365]
+  }
+}
+
+/** Mantiene el rango si es válido para la granularidad; si no, usa el primero permitido. */
+export function adjustRange(granularity: SeriesGranularity, range: SeriesRange): SeriesRange {
+  const allowed = allowedRanges(granularity)
+  return allowed.includes(range) ? range : allowed[0]
 }
 
 /** Fecha + hora locales → ISO-8601 con offset de la zona del navegador. */

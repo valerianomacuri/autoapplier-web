@@ -15,7 +15,10 @@ export function useSaveInterview() {
   return useMutation({
     mutationFn: ({ id, input }: { id?: string; input: InterviewInput }) =>
       id ? interviews.update(id, input) : interviews.create(input),
-    onSuccess: () => qc.invalidateQueries({ queryKey: keys.interviews.all }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: keys.dashboard.all })
+      return qc.invalidateQueries({ queryKey: keys.interviews.all })
+    },
   })
 }
 
@@ -24,6 +27,9 @@ export function useDeleteInterview() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (id: string) => interviews.remove(id),
-    onSuccess: () => qc.invalidateQueries({ queryKey: keys.interviews.all }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: keys.dashboard.all })
+      return qc.invalidateQueries({ queryKey: keys.interviews.all })
+    },
   })
 }
