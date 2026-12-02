@@ -30,6 +30,10 @@ export const keys = {
     list: ['conversations', 'list'] as const,
     history: (id: string) => ['conversations', 'history', id] as const,
   },
+  admin: {
+    all: ['admin'] as const,
+    users: ['admin', 'users'] as const,
+  },
   email: {
     capabilities: ['email', 'capabilities'] as const,
   },

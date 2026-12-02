@@ -1,3 +1,4 @@
+import { errorMessage } from '@/domain/apiErrorMessages'
 import { Ellipsis, Pencil, Trash2 } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { NavLink, useMatch, useNavigate } from 'react-router'
@@ -56,7 +57,7 @@ export function ConversationItem({ conversation, onNavigate }: ConversationItemP
     try {
       await rename.mutateAsync({ id, title: next })
     } catch (e) {
-      toast(e instanceof Error ? e.message : 'No se pudo renombrar la conversación.')
+      toast(errorMessage(e))
     }
   }
 
@@ -73,7 +74,7 @@ export function ConversationItem({ conversation, onNavigate }: ConversationItemP
       if (active) navigate('/', { replace: true })
     } catch (e) {
       setConfirmOpen(false)
-      toast(e instanceof Error ? e.message : 'No se pudo eliminar la conversación.')
+      toast(errorMessage(e))
     }
   }
 

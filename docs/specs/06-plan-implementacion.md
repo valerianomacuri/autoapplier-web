@@ -26,6 +26,6 @@ Cada fase = una sesión de Claude Code. Requiere que la fase de backend indicada
 - `sseClient`, `ChatGateway`, `useChatStream` (reducer de eventos), lista de conversaciones en sidebar (agrupada, renombrar, eliminar), `ChatPage` vacía y con conversación, composer, render Markdown, línea de estado, `EmailComposerCard` con capacidades de Gmail, adjuntos y confirmación de envío, `SaveJobConfirmCard` con resume.
 - **Acepta:** criterios de `03-chat.md`.
 
-## W6 · Admin + pulido `[ ]` (backend: B7)
+## W6 · Admin + pulido `[x]` (backend: B7)
 - `AdminUsersPage`; manejo de `429`/`409`/`502` con mensajes claros; "Reconectar Gmail"; revisión de accesibilidad (foco, aria-labels, contraste) y responsive en 360 px.
 - **Acepta:** recorrido completo en móvil y desktop sin errores en consola.

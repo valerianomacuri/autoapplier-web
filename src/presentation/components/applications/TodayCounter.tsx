@@ -1,3 +1,4 @@
+import { errorMessage } from '@/domain/apiErrorMessages'
 import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { Plus } from 'lucide-react'
@@ -20,7 +21,7 @@ export function TodayCounter({ count }: { count: number }) {
       </div>
       <Button
         aria-label="Sumar una aplicación hoy"
-        onClick={() => add.mutate({ day: todayString(), amount: 1 }, { onError: (e) => toast(e.message) })}
+        onClick={() => add.mutate({ day: todayString(), amount: 1 }, { onError: (e) => toast(errorMessage(e)) })}
       >
         <Plus aria-hidden className="size-4" /> 1
       </Button>

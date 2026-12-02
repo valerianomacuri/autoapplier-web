@@ -1,3 +1,4 @@
+import { errorMessage } from '@/domain/apiErrorMessages'
 import { ExternalLink } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import type { JobPosting, JobPostingInput, Salary } from '@/domain/entities/JobPosting'
@@ -69,7 +70,7 @@ function JobForm({ job, onClose }: { job: JobPosting; onClose: () => void }) {
           toast('Guardado')
           onClose()
         },
-        onError: (err) => setError(err.message),
+        onError: (err) => setError(errorMessage(err)),
       },
     )
   }
@@ -82,7 +83,7 @@ function JobForm({ job, onClose }: { job: JobPosting; onClose: () => void }) {
       },
       onError: (err) => {
         setConfirming(false)
-        setError(err.message)
+        setError(errorMessage(err))
       },
     })
   }

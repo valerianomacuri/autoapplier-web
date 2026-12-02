@@ -1,3 +1,4 @@
+import { errorMessage } from '@/domain/apiErrorMessages'
 import { useNavigate } from 'react-router'
 import { Link } from 'react-router'
 import { useToast } from '@/presentation/components/ui/Toast'
@@ -18,7 +19,7 @@ export function NewChatView() {
       const conversation = await create.mutateAsync()
       navigate(`/c/${conversation.id}`, { replace: true, state: { initialMessage: text } })
     } catch (e) {
-      toast(e instanceof Error ? e.message : 'No se pudo crear la conversación.')
+      toast(errorMessage(e))
     }
   }
 

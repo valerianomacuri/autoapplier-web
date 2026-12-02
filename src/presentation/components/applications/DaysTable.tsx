@@ -1,3 +1,4 @@
+import { errorMessage } from '@/domain/apiErrorMessages'
 import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { Pencil, Trash2 } from 'lucide-react'
@@ -24,7 +25,7 @@ function CountCell({ row, editing, onDone }: { row: ApplicationDay; editing: boo
     if (count === row.count) return onDone()
     setDay.mutate(
       { day: row.day, count },
-      { onSuccess: onDone, onError: (e) => toast(e.message) },
+      { onSuccess: onDone, onError: (e) => toast(errorMessage(e)) },
     )
   }
 
@@ -117,7 +118,7 @@ export function DaysTable({ days }: { days: ApplicationDay[] }) {
               setDeletingDay(null)
             },
             onError: (e) => {
-              toast(e.message)
+              toast(errorMessage(e))
               setDeletingDay(null)
             },
           })

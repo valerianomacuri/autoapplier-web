@@ -1,3 +1,4 @@
+import { errorMessage } from '@/domain/apiErrorMessages'
 import { useState, type FormEvent } from 'react'
 import { todayString } from '@/domain/rules'
 import { Button } from '@/presentation/components/ui/Button'
@@ -20,7 +21,7 @@ export function AddDayForm() {
           toast('Guardado')
           setAmount('1')
         },
-        onError: (err) => toast(err.message),
+        onError: (err) => toast(errorMessage(err)),
       },
     )
   }

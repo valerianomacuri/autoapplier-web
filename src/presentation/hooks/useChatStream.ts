@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useReducer, useRef } from 'react'
 import { useDeps } from '@/app/DepsProvider'
+import { describeError } from '@/domain/apiErrorMessages'
 import { chatReducer, initialChatState, type ChatError } from '@/application/use-cases/chatReducer'
 import { resumeChat, sendChatMessage } from '@/application/use-cases/sendChatMessage'
 import type { ChatHistory, ChatStreamEvent, ResumeRequest } from '@/domain/entities/Chat'
@@ -14,10 +15,9 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 /** Convierte cualquier fallo (ApiError por duck-typing, red…) en un ChatError mostrable. */
 function toChatError(e: unknown): ChatError {
   if (e instanceof Error && 'status' in e && isRecord(e)) {
-    const code = typeof e.code === 'string' ? e.code : 'UNKNOWN_ERROR'
-    const retryable = isRecord(e.details) && e.details.retryable === true
+    const info = describeError(e)
     const requestId = typeof e.requestId === 'string' ? e.requestId : null
-    return { code, message: e.message, retryable: retryable || e.status === 429, requestId }
+    return { code: info.code ?? 'UNKNOWN_ERROR', message: info.message, retryable: info.retryable, requestId }
   }
   // Fallo de red / stream cortado: se puede reintentar.
   return { code: 'NETWORK_ERROR', message: 'Se perdió la conexión con el servidor.', retryable: true }

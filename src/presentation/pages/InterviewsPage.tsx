@@ -1,3 +1,4 @@
+import { errorMessage } from '@/domain/apiErrorMessages'
 import { CalendarDays, Plus } from 'lucide-react'
 import { useState } from 'react'
 import type { Interview } from '@/domain/entities/Interview'
@@ -117,7 +118,7 @@ export function InterviewsPage() {
               setDeleting(null)
             },
             onError: (e) => {
-              toast(e.message)
+              toast(errorMessage(e))
               setDeleting(null)
             },
           })

@@ -1,8 +1,9 @@
+import { errorMessage } from '@/domain/apiErrorMessages'
 import { Button } from './Button'
 
 /** Banner de error con el mensaje del ApiError (duck-typing: presentation no importa infrastructure). */
 export function ErrorBanner({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
-  const message = error instanceof Error ? error.message : 'Ocurrió un error inesperado.'
+  const message = errorMessage(error)
   const requestId =
     typeof error === 'object' && error !== null && 'requestId' in error && typeof error.requestId === 'string'
       ? error.requestId

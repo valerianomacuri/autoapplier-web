@@ -8,12 +8,13 @@ interface SendEmailConfirmModalProps {
   attachments: string[]
   busy: boolean
   /** Mensaje del último intento fallido; si `retryable`, el botón pasa a "Reintentar" (misma Idempotency-Key). */
-  error: { message: string; retryable: boolean } | null
+  error: { message: string; retryable: boolean; needsGmail?: boolean } | null
+  onReconnect?: () => void
   onConfirm: () => void
   onCancel: () => void
 }
 
-export function SendEmailConfirmModal({ open, to, subject, attachments, busy, error, onConfirm, onCancel }: SendEmailConfirmModalProps) {
+export function SendEmailConfirmModal({ open, to, subject, attachments, busy, error, onReconnect, onConfirm, onCancel }: SendEmailConfirmModalProps) {
   const title = `¿Enviar este email a ${to.length} destinatario${to.length === 1 ? '' : 's'}?`
   return (
     <Modal open={open} title={title} onClose={busy ? () => {} : onCancel}>
@@ -40,6 +41,7 @@ export function SendEmailConfirmModal({ open, to, subject, attachments, busy, er
         <Button variant="ghost" onClick={onCancel} disabled={busy}>
           Cancelar
         </Button>
+        {error?.needsGmail && onReconnect && <Button onClick={onReconnect}>Reconectar Gmail</Button>}
         {(!error || error.retryable) && (
           <Button onClick={onConfirm} disabled={busy}>
             {busy ? 'Enviando…' : error ? 'Reintentar' : 'Enviar'}

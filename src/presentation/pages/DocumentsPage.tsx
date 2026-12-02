@@ -1,3 +1,4 @@
+import { errorMessage } from '@/domain/apiErrorMessages'
 import { FileText } from 'lucide-react'
 import { useState } from 'react'
 import type { KnowledgeDocument } from '@/domain/entities/KnowledgeDocument'
@@ -29,7 +30,7 @@ export function DocumentsPage() {
         onUpload={(file, kind) =>
           upload.mutate(
             { file, kind },
-            { onSuccess: () => toast('Documento subido'), onError: (e) => toast(e.message) },
+            { onSuccess: () => toast('Documento subido'), onError: (e) => toast(errorMessage(e)) },
           )
         }
       />
@@ -66,7 +67,7 @@ export function DocumentsPage() {
               setDeleting(null)
             },
             onError: (e) => {
-              toast(e.message)
+              toast(errorMessage(e))
               setDeleting(null)
             },
           })

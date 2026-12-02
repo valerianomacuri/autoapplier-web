@@ -1,3 +1,4 @@
+import { errorMessage } from '@/domain/apiErrorMessages'
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import type { Interview } from '@/domain/entities/Interview'
 import type { JobPosting } from '@/domain/entities/JobPosting'
@@ -82,7 +83,7 @@ function InterviewForm({ interview, jobs, companies, onClose }: FormProps) {
           toast(interview ? 'Entrevista actualizada' : 'Entrevista creada')
           onClose()
         },
-        onError: (err) => setError(err.message),
+        onError: (err) => setError(errorMessage(err)),
       },
     )
   }

@@ -1,6 +1,7 @@
 import { Check, Mail, Send } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useDeps } from '@/app/DepsProvider'
+import { describeError, errorMessage } from '@/domain/apiErrorMessages'
 import { newIdempotencyKey } from '@/application/use-cases/sendEmail'
 import type { EmailDraft, EmailRequest } from '@/domain/entities/Chat'
 import { formatBytes, formatTime, isValidEmail, MAX_EMAIL_RECIPIENTS, totalBytes, validateEmailList } from '@/domain/rules'
@@ -25,13 +26,12 @@ interface EmailComposerCardProps {
 interface SendError {
   message: string
   retryable: boolean
+  needsGmail: boolean
 }
 
 function errorInfo(e: unknown): SendError {
-  const message = e instanceof Error ? e.message : 'No se pudo enviar el email.'
-  const retryable = typeof e === 'object' && e !== null && 'details' in e &&
-    typeof e.details === 'object' && e.details !== null && 'retryable' in e.details && e.details.retryable === true
-  return { message, retryable }
+  const info = describeError(e)
+  return { message: info.message, retryable: info.retryable, needsGmail: info.code === 'GMAIL_NOT_CONNECTED' }
 }
 
 export function EmailComposerCard({ draft, conversationId, messageId, sentAt: initialSentAt }: EmailComposerCardProps) {
@@ -82,7 +82,7 @@ export function EmailComposerCard({ draft, conversationId, messageId, sentAt: in
       else window.open(viewUrl, '_blank', 'noopener')
     } catch (e) {
       w?.close()
-      toast(e instanceof Error ? e.message : 'No se pudo crear el borrador.')
+      toast(errorMessage(e))
     }
   }
 
@@ -231,6 +231,9 @@ export function EmailComposerCard({ draft, conversationId, messageId, sentAt: in
         attachments={selectedPdfs.map((d) => d.filename)}
         busy={send.isPending}
         error={sendError}
+        onReconnect={() => {
+          window.location.href = auth.googleLoginUrl()
+        }}
         onConfirm={confirmSend}
         onCancel={() => setConfirmOpen(false)}
       />

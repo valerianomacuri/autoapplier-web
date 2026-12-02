@@ -1,4 +1,5 @@
 // Composition root: instancia los repositorios de infrastructure y los expone como `deps`.
+import type { AdminRepository } from '@/application/ports/AdminRepository'
 import type { ApplicationsRepository } from '@/application/ports/ApplicationsRepository'
 import type { AuthGateway } from '@/application/ports/AuthGateway'
 import type { ChatGateway } from '@/application/ports/ChatGateway'
@@ -9,6 +10,7 @@ import type { JobsRepository } from '@/application/ports/JobsRepository'
 import type { KnowledgeRepository } from '@/application/ports/KnowledgeRepository'
 import { createHttpClient, type HttpClient } from '@/infrastructure/http/httpClient'
 import { createTokenStore } from '@/infrastructure/http/tokenStore'
+import { createAdminRepository } from '@/infrastructure/repositories/HttpAdminRepository'
 import { createApplicationsRepository } from '@/infrastructure/repositories/HttpApplicationsRepository'
 import { createAuthGateway, createSessionExpiry } from '@/infrastructure/repositories/HttpAuthGateway'
 import { createChatGateway } from '@/infrastructure/repositories/HttpChatGateway'
@@ -27,6 +29,7 @@ export interface Deps {
   readonly knowledge: KnowledgeRepository
   readonly chat: ChatGateway
   readonly email: EmailGateway
+  readonly admin: AdminRepository
   /** Cliente HTTP compartido; los repositorios se construyen sobre él. */
   readonly http: HttpClient
 }
@@ -53,6 +56,7 @@ export function createContainer(): Deps {
     knowledge: createKnowledgeRepository(http),
     chat: createChatGateway(http),
     email: createEmailGateway(http),
+    admin: createAdminRepository(http),
   }
 }
 

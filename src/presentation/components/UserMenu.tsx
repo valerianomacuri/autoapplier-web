@@ -18,10 +18,19 @@ export function UserMenu() {
 
   useEffect(() => {
     if (!open) return
+    const items = () => Array.from(rootRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])
+    items()[0]?.focus()
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false)
         triggerRef.current?.focus()
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault()
+        const list = items()
+        if (list.length === 0) return
+        const i = list.indexOf(document.activeElement as HTMLElement)
+        const next = e.key === 'ArrowDown' ? (i + 1) % list.length : (i - 1 + list.length) % list.length
+        list[next].focus()
       }
     }
     const onClick = (e: MouseEvent) => {
